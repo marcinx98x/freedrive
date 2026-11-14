@@ -1623,7 +1623,7 @@ body {
   .app:not(.admin-mode) .file-grid.grid-view {
     display: block !important;
     gap: 0 !important;
-    padding: 0 8px 12px !important;
+    padding: 14px 8px 12px !important;
   }
 
   .app:not(.admin-mode) .file-grid.grid-view .file-card {
@@ -1870,6 +1870,7 @@ body {
 }
 
 .app:not(.admin-mode) .file-grid.grid-view {
+  padding: 14px 8px 12px !important;
   grid-template-columns: repeat(auto-fill, minmax(200px, 250px));
   justify-content: start;
 }
