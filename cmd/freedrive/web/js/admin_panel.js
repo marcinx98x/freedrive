@@ -1857,7 +1857,7 @@ const AdminPanel = (() => {
         const showSaved = !state.settingsDirty && state.settingsSavedUntil > Date.now();
 
         return `
-            <div class="gd-storage-container" style="max-width: 900px;">
+            <div class="gd-storage-container admin-settings-inner">
                 <div class="gd-card admin-profile-card">
                     <div class="gd-avatar admin-profile-avatar">${avatarHtml}</div>
                     <div style="flex: 1;">
@@ -1894,40 +1894,39 @@ const AdminPanel = (() => {
         `;
     }
 
+    function syncAdminNav(section) {
+        const active = normalizeSection(section);
+        document.querySelectorAll('#admin-nav [data-section]').forEach((btn) => {
+            const isActive = btn.getAttribute('data-section') === active;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+        });
+    }
+
+    function showAdminPage() {
+        document.getElementById('settings-page')?.classList.add('hidden');
+        document.getElementById('settings-page')?.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('settings-open');
+
+        const page = document.getElementById('admin-page');
+        if (!page) return;
+        page.classList.remove('hidden');
+        page.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('admin-open');
+        const title = document.getElementById('admin-title');
+        if (title) title.textContent = 'Admin';
+    }
+
+    function closeAdminPage() {
+        const page = document.getElementById('admin-page');
+        page?.classList.add('hidden');
+        page?.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('admin-open');
+    }
+
     function renderShell() {
-        const header = document.getElementById('file-list-header');
-        const empty = document.getElementById('empty-state');
-        const loading = document.getElementById('loading-state');
-        const shared = document.getElementById('shared-filter-bar');
-        const activity = document.getElementById('activity-page');
-        const storage = document.getElementById('storage-page');
-        const selection = document.getElementById('selection-bar');
-        const grid = document.getElementById('file-grid');
-        const chipBar = document.getElementById('md3-chip-bar');
-
-        header?.classList.add('hidden');
-        empty?.classList.add('hidden');
-        loading?.classList.add('hidden');
-        shared?.classList.add('hidden');
-        activity?.classList.add('hidden');
-        storage?.classList.add('hidden');
-        selection?.classList.add('hidden');
-        chipBar?.classList.add('hidden');
-
-        grid.classList.remove('hidden');
-        grid.classList.remove('grid-view');
-        grid.innerHTML = `
-            <div class="admin-shell" id="admin-shell">
-                <header class="admin-page-header">
-                    <div class="admin-header-left">
-                        <div class="admin-breadcrumb">
-                            <h2 id="admin-page-title"></h2>
-                        </div>
-                    </div>
-                </header>
-                <div id="admin-section-root"></div>
-            </div>
-        `;
+        showAdminPage();
+        syncAdminNav(state.section);
     }
 
     function getSectionRoot() {
@@ -3090,5 +3089,6 @@ const AdminPanel = (() => {
 
     return {
         load,
+        close: closeAdminPage,
     };
 })();

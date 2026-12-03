@@ -1142,33 +1142,58 @@
     display: none !important;
 }
 
-/* Fix Admin Page Background and Header */
+/* Admin overlay content (Settings-style shell) */
+#admin-page .admin-settings-card {
+    padding: 8px 8px 20px;
+}
+
+#admin-page .admin-shell {
+    background: transparent !important;
+}
+
+#admin-page .admin-page-header,
 .app.admin-mode .admin-page-header {
     background: transparent !important;
     border: none !important;
-    padding: 8px 16px !important;
+    padding: 12px 16px 4px !important;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
+
+#admin-page .admin-header-left,
 .app.admin-mode .admin-header-left {
     display: flex;
     align-items: center;
 }
+
+#admin-page .admin-breadcrumb,
 .app.admin-mode .admin-breadcrumb {
     display: flex;
     align-items: center;
     gap: 12px;
 }
+
+#admin-page .admin-breadcrumb h2,
 .app.admin-mode .admin-breadcrumb h2 {
     margin: 0;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 400;
     color: var(--fd-text);
     letter-spacing: -0.5px;
 }
-.app.admin-mode .admin-shell {
-    background: var(--bg-primary) !important;
+
+#admin-page .admin-settings-inner {
+    max-width: none;
+    width: 100%;
+}
+
+#admin-page #admin-section-root {
+    padding: 0 8px 8px;
+}
+
+body.dark-mode #admin-page .admin-breadcrumb h2 {
+    color: #e8eaed;
 }
 .app.admin-mode .main-content {
     background: var(--bg-primary) !important;

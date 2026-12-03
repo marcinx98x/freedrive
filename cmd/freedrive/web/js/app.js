@@ -300,6 +300,7 @@ const App = (() => {
     function showSettingsShell(section) {
         const page = document.getElementById('settings-page');
         if (!page) return 0;
+        if (typeof AdminPanel !== 'undefined' && AdminPanel.close) AdminPanel.close();
         document.getElementById('settings-menu')?.classList.add('hidden');
         document.getElementById('topbar-settings')?.setAttribute('aria-expanded', 'false');
         document.getElementById('profile-dropdown')?.classList.add('hidden');
@@ -1270,6 +1271,17 @@ const App = (() => {
             if (!item) return;
             openSettingsPage(item.getAttribute('data-section') || 'account');
         });
+        document.getElementById('admin-back')?.addEventListener('click', () => {
+            history.pushState(null, '', '/#/files');
+            handleRoute();
+        });
+        document.getElementById('admin-nav')?.addEventListener('click', (e) => {
+            const item = e.target.closest('[data-section]');
+            if (!item) return;
+            const section = item.getAttribute('data-section') || 'dashboard';
+            history.pushState(null, '', `/admin/${section}`);
+            handleRoute();
+        });
 
         const shouldIgnorePanelDismiss = (target) => {
             if (!target) return true;
@@ -1613,6 +1625,9 @@ const App = (() => {
             document.getElementById('details-panel')?.classList.add('hidden');
             document.getElementById('notifications-panel')?.classList.add('hidden');
             app?.classList.remove('details-open');
+            closeSettingsPage();
+        } else if (typeof AdminPanel !== 'undefined' && AdminPanel.close) {
+            AdminPanel.close();
         }
         syncAdminBtnVisibility();
     }
